@@ -7,14 +7,15 @@
 <meta name="description" content="How the New Jersey flood map was made: a computer model of Hurricane Sandy and of higher seas, checked against what was measured. Rutgers University.">
 <meta name="theme-color" content="#212946">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css?v=877f0bec">
+<link rel="stylesheet" href="assets/site.css?v=7aef19a5">
 </head>
 <body class="about-page">
 <main class="about">
   <a class="back" href="index.html">&larr; Back to the map</a>
   <h1>About this map</h1>
   <p class="lede">A computer model of the New Jersey coast that recreates how Hurricane Sandy flooded it in October 2012,
-  and asks what the same storm would do on today's ground, or what a higher sea would cover with no storm at all.</p>
+  and asks what the same storm would do on today's ground (the 2026 bed), or what a higher sea would cover with no
+  storm at all.</p>
 
   <h2>What the model is</h2>
   <p>We built a flood model of the coast from Cape May to New York Harbor, the Raritan and Delaware Bays and their
@@ -22,8 +23,22 @@
   (cells 25 to 200 m across, with 3 m detail inside each cell), driven by everything that piled water onto the coast
   during Sandy at once: the storm tide from the ocean, waves, wind, rain and river flow. Levees, dikes and flood walls
   are in it.</p>
-  <p>"2012 ground" is the land as it was before Sandy. "Today's ground" uses newer surveys and the dunes and
-  walls built since, with Sandy's own sea level.</p>
+  <p>The model's ground is its "bed". The <b>2012 bed</b> is the ground as Sandy found it. The <b>2026 bed</b> is our
+  estimate of today's ground: 2015&ndash;2024 lidar surveys with the rebuilt dunes and the flood defences built since
+  Sandy. The storm on the 2026 bed keeps Sandy's own sea level, and the sea-level maps use the 2026 bed.</p>
+  <p>On the map of Sandy on the 2012 bed, the yellow diamonds are tide gauges and storm-tide sensors (NOAA and
+  USGS): tap one to see the water level it measured through the storm against the model's. The &ldquo;High-water
+  marks&rdquo; switch shows the 163 marks USGS surveyed after Sandy, coloured by how far the
+  model's peak was above or below each, with a plot of all of them. &ldquo;Play the storm&rdquo; runs the flood hour by
+  hour from 27 Oct, 8 pm to 30 Oct, 8 pm EDT (each frame on a 60 m grid, so coarser than the peak map), and
+  &ldquo;Wind&rdquo; shows the winds the model was driven with at that hour.</p>
+  <p>On the two Sandy maps, water that stood higher than Sandy's sea ever reached is drawn in a hatched grey-blue,
+  &ldquo;River / rain water (less certain)&rdquo;. Sandy's sea reached at most 4.7 m above NAVD88 (the highest storm tide
+  measured at a tide gauge or sensor, 4.20 m at Keansburg, or left as a high-water mark on the coast, 4.66 m on
+  Staten Island, rounded up), so water above that level came from rain or rivers. Those are the model's least
+  certain results: a small river or creek narrower than the model's cells cannot carry its flow and spills onto its
+  floodplain (for example the South Branch of Rancocas Creek at Vincentown). The power-site counts include these
+  places, as they include rain ponding.</p>
   <p>The sea-level maps have no storm, waves, wind or rain. They are still-water maps: the sea held level at the average
   daily higher high tide (NOAA's mean higher high water, the 1983–2001 average) raised by 2 or 4 ft, reaching
   everywhere it can flow to from the ocean. Today's sea already stands about 0.8 ft above that average, so "2 ft
@@ -72,12 +87,16 @@
     contributors, and the GIS user community (recoloured for this site).
     Depth colours: <a href="https://matplotlib.org/cmocean/" target="_blank" rel="noopener">cmocean</a> &ldquo;ice&rdquo;
     (Kristen Thyng et al., Oceanography 2016, MIT licence).
+    High-water-mark colours: Paul Tol&rsquo;s colour-blind-safe &ldquo;BuRd&rdquo; scheme
+    (<a href="https://personal.sron.nl/~pault/" target="_blank" rel="noopener">SRON</a>).
+    Animated wind: <a href="https://github.com/onaci/leaflet-velocity" target="_blank" rel="noopener">leaflet-velocity</a> (Onaci, MIT)
+    &middot; winds the model used: USACE NACCS Sandy simulation blended into ERA5 (Copernicus C3S).
     Type: <a href="https://github.com/adobe-fonts/source-sans" target="_blank" rel="noopener">Source Sans 3</a> (Paul D. Hunt, Adobe, SIL Open Font License).
     Look: inspired by <a href="https://github.com/dhaitz/mplcyberpunk" target="_blank" rel="noopener">mplcyberpunk</a> (Dominik Haitz, MIT).
     Flood model: <a href="https://www.deltares.nl/en/software-and-data/products/sfincs" target="_blank" rel="noopener">SFINCS</a> and HydroMT-SFINCS (Deltares).</p>
     <p><b>Privacy.</b> &ldquo;Show my location&rdquo; works in your browser only; your location is not sent to us or
-    stored. The basemap tiles (Esri) and the map software (cdnjs) are fetched from their servers, which see your visit
-    as any website would.</p>
+    stored. The basemap tiles (Esri) and the map software (cdnjs; unpkg for the wind layer) are fetched from their
+    servers, which see your visit as any website would.</p>
   </footer>
 </main>
 </body>

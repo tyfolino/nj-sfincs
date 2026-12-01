@@ -153,8 +153,94 @@ option:disabled { color: #5d6588; }
   .num-text { font-size: 13.5px; line-height: 1.3; }
   .fineprint { font-size: 11.5px; margin-top: 6px; }
 }
+/* ── checks against Sandy: gauge + high-water-mark toggles, popups, the scatter drawer ── */
+.layers { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+.layers[hidden] { display: none; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 6px 12px; border-radius: 999px;
+  font: inherit; font-size: 14.5px; font-weight: 600; color: var(--ink-2); cursor: pointer;
+  background: #151a30; border: 1px solid rgba(135, 144, 176, .45); }
+.chip[aria-pressed="true"] { color: var(--ink); border-color: var(--cyan); box-shadow: inset 0 0 10px rgba(8,247,254,.12), var(--glow-c); }
+.chip-dot { width: 11px; height: 11px; flex: none; }
+.dot-gauge { background: var(--yellow); transform: rotate(45deg); box-shadow: 0 0 6px rgba(245,211,0,.8); }
+.dot-hwm { border-radius: 50%; background: linear-gradient(90deg, #2166AC, #F7F7F7, #B2182B); }
+/* Leaflet owns the marker element's transform (its position), so the diamond is an inner span */
+.gauge-pin { background: none; border: 0; cursor: pointer; }
+.gauge-pin span { display: block; width: 100%; height: 100%; background: var(--yellow); border: 2px solid #171d33;
+  transform: rotate(45deg); box-shadow: 0 0 8px rgba(245, 211, 0, .85); }
+.gauge-pin:hover span { box-shadow: 0 0 14px rgba(245, 211, 0, 1); }
+.panel, .drawer-text { scrollbar-width: thin; scrollbar-color: rgba(8, 247, 254, .35) transparent; }
+.leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--panel-solid); color: var(--ink);
+  border: 1px solid var(--line); box-shadow: 0 10px 40px rgba(0,0,0,.55), 0 0 20px rgba(8,247,254,.12); }
+.leaflet-popup-content-wrapper { border-radius: 14px; }
+.leaflet-popup-content { margin: 12px 14px; font-size: 14px; line-height: 1.35; }
+.leaflet-container a.leaflet-popup-close-button { color: var(--ink-3); font-size: 20px; }
+.gp-title { font-size: 17px; font-weight: 700; color: #fff; }
+.gp-sub { font-size: 12.5px; color: var(--ink-3); margin-bottom: 6px; }
+.gp-err { font-weight: 600; color: var(--ink); }
+.gp-err b { color: #fff; text-shadow: 0 0 8px rgba(254, 83, 187, .55); }
+.gp-note { font-size: 12.5px; color: var(--ink-2); margin-top: 4px; }
+.gp svg { display: block; width: 100%; height: auto; margin-top: 6px; }
+.gp svg text { font-family: inherit; font-size: 11px; fill: var(--ink-3); }
+.gp-key { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; color: var(--ink-2); margin-top: 2px; }
+.gp-key i { display: inline-block; width: 16px; height: 0; border-top: 2.5px solid; vertical-align: middle; margin-right: 4px; }
+.drawer { position: fixed; z-index: 1001; left: 0; right: 0; bottom: 0; height: 300px; display: flex; gap: 22px;
+  align-items: stretch; padding: 14px 56px 14px 22px; background: rgba(23, 29, 51, .96); border-top: 1px solid var(--line);
+  box-shadow: 0 -10px 40px rgba(0,0,0,.45), 0 -1px 18px rgba(8,247,254,.12); }
+.drawer[hidden] { display: none; }
+.drawer-plot { flex: none; width: 272px; }
+.drawer-plot svg { display: block; width: 100%; height: 100%; }
+.drawer-plot svg text { font-family: inherit; font-size: 11.5px; fill: var(--ink-3); }
+.drawer-text { flex: 1; min-width: 0; max-width: 640px; overflow: auto; }
+.drawer-stats { margin: 6px 0; font-size: 15px; color: var(--ink-2); }
+.drawer-stats b { font-size: 24px; color: #fff; text-shadow: 0 0 8px rgba(254, 83, 187, .55); margin-right: 2px; }
+.drawer-note { margin: 4px 0 10px; font-size: 14px; color: var(--ink-2); }
+.div-bar { display: grid; grid-template-columns: repeat(9, 1fr); gap: 2px; height: 10px; max-width: 360px; }
+.div-bar span { border-radius: 3px; }
+.div-ticks { display: flex; justify-content: space-between; max-width: 360px; font-size: 12px; color: var(--ink-3); margin-top: 3px; }
+.drawer-close { position: absolute; top: 10px; right: 14px; width: 38px; height: 38px; border-radius: 10px; cursor: pointer;
+  font-size: 24px; line-height: 1; color: var(--ink-2); background: #151a30; border: 1px solid var(--line); }
+.hwm-dot-sel { stroke: #fff; stroke-width: 2.5; }
+/* faded class: its own pane, NO glow (the .flood-pane filter would make "less certain" water shine) */
+.faded-pane { opacity: .92; }
+.faded-pane img.leaflet-tile { image-rendering: pixelated; }
+.legend-faded { display: flex; align-items: center; gap: 8px; margin: 6px 0 2px; font-size: 12px; font-weight: 600; color: var(--ink-2); }
+.legend-faded[hidden] { display: none; }
+.sw-faded { width: 26px; height: 10px; border-radius: 3px; flex: none;
+  background: repeating-linear-gradient(135deg, #9aa3b5 0 3px, #5f6882 3px 6px); }
+/* animation: the hourly frames replace the peak tiles while shown */
+.anim-on .flood-pane, .anim-on .faded-pane { display: none; }
+.anim-pane { filter: drop-shadow(0 0 2px rgba(120, 220, 240, .45)); }
+.anim-pane img { image-rendering: pixelated; }
+.ico { width: 12px; height: 12px; fill: var(--cyan); flex: none; }
+.chip-quiet { font-weight: 600; color: var(--pink); border-color: rgba(254, 83, 187, .45); }
+.chip[hidden] { display: none; }
+.dot-wind { width: 14px; height: 4px; border-radius: 2px; background: linear-gradient(90deg, rgba(200,215,240,.3), var(--cyan)); }
+.anim-row { display: flex; align-items: center; gap: 10px; margin-top: 2px; }
+.anim-row[hidden] { display: none; }
+.anim-row input[type=range] { flex: 1; min-width: 0; accent-color: var(--cyan); height: 28px; }
+.anim-time { flex: none; min-width: 128px; font-weight: 700; font-size: 15px; color: #fff; text-align: right;
+  text-shadow: 0 0 8px rgba(8, 247, 254, .5); font-variant-numeric: tabular-nums; }
+.wind-key { margin: 2px 0 0; font-size: 12.5px; color: var(--ink-2); display: flex; align-items: center; gap: 8px; }
+.wind-key[hidden] { display: none; }
+.wk-bar { width: 44px; height: 6px; border-radius: 3px; flex: none;
+  background: linear-gradient(90deg, rgba(180, 200, 230, .25), rgba(200, 235, 245, .7), #08F7FE); }
+.wind-pane canvas { opacity: .9; }
+@media (min-width: 760px) {
+  body.drawer-open #map { bottom: 300px; }
+  body.drawer-open .legend { bottom: 340px; }
+  body.drawer-open .panel { max-height: calc(100dvh - 400px); }
+}
+@media (max-width: 759px) {
+  /* phones: the drawer lives inside the bottom sheet, under the numbers */
+  .panel .drawer { position: static; height: auto; flex-direction: column; gap: 6px; padding: 10px 0 0; margin-top: 6px;
+    background: none; border-top: 1px solid var(--line); box-shadow: none; }
+  .panel .drawer-plot { width: 100%; max-width: 300px; margin: 0 auto; }
+  .panel .drawer-close { display: none; }
+  .leaflet-popup-content { margin: 10px 12px; }
+}
 @media (prefers-reduced-motion: no-preference) {
-  .panel, select, .brand-about { transition: box-shadow .2s, border-color .2s; }
+  .panel, select, .brand-about, .chip { transition: box-shadow .2s, border-color .2s; }
 }
 
 /* ── About page ── */

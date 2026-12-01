@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>New Jersey Flood Map</title>
-<meta name="description" content="Where Hurricane Sandy flooded New Jersey, on 2012 and today's ground, and what a higher sea would cover with no storm at all. Rutgers University.">
+<meta name="description" content="Where Hurricane Sandy flooded New Jersey, on the 2012 bed and the 2026 bed (today's ground), and what a higher sea would cover with no storm at all. Rutgers University.">
 <meta name="theme-color" content="#212946">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/SourceSans3-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" integrity="sha512-h9FcoyWjHcOcmEVkxOfTLnmZFWIH0iZhZT1H2TbOq55xssQGEJHEaIm+PgoUaZbRvQTNTluNOEfb1ZRy6D3BOw==" crossorigin="anonymous" referrerpolicy="no-referrer">
-<link rel="stylesheet" href="assets/site.css?v=877f0bec">
+<link rel="stylesheet" href="assets/site.css?v=7aef19a5">
 </head>
 <body class="map-page">
 <h1 class="sr-only">New Jersey Flood Map</h1>
@@ -30,6 +30,23 @@
     <span class="field-label">Show</span>
     <select id="sel-map"></select>
   </label>
+  <div id="layers" class="layers" hidden>
+    <span class="field-label">On the map</span>
+    <div class="chips">
+      <button id="tg-gauges" class="chip" type="button" aria-pressed="true"><span class="chip-dot dot-gauge" aria-hidden="true"></span>Tide gauges</button>
+      <button id="tg-hwm" class="chip" type="button" aria-pressed="false"><span class="chip-dot dot-hwm" aria-hidden="true"></span>High-water marks</button>
+    </div>
+    <div class="chips">
+      <button id="anim-play" class="chip" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true"><path id="anim-ico" d="M3 1.5v9l7.5-4.5z"/></svg><span id="anim-play-text">Play the storm</span></button>
+      <button id="tg-wind" class="chip" type="button" aria-pressed="false"><span class="chip-dot dot-wind" aria-hidden="true"></span>Wind</button>
+      <button id="anim-exit" class="chip chip-quiet" type="button" hidden>Back to the peak</button>
+    </div>
+    <div id="anim-row" class="anim-row" hidden>
+      <input id="anim-slider" type="range" min="0" max="72" step="1" aria-label="Hour of the storm">
+      <span id="anim-time" class="anim-time" aria-live="off"></span>
+    </div>
+    <p id="wind-key" class="wind-key" hidden><span class="wk-bar" aria-hidden="true"></span>Wind the model used: faint &asymp; calm &hellip; bright &asymp; 30 m/s (67 mph)</p>
+  </div>
   <p id="note" class="note" role="status" aria-live="polite"></p>
   <div id="panel-body" class="panel-body">
     <p id="ground-line" class="ground-line"></p>
@@ -44,14 +61,29 @@
   <div id="legend-bar" class="legend-bar"></div>
   <div id="legend-m" class="legend-ticks"></div>
   <div id="legend-ft" class="legend-ticks ft"></div>
+  <div id="legend-faded" class="legend-faded" hidden><span class="sw-faded" aria-hidden="true"></span><span id="legend-faded-text"></span></div>
 </div>
+
+<section id="hwm-drawer" class="drawer" hidden aria-label="High-water marks: model against measured">
+  <div id="hwm-plot" class="drawer-plot"></div>
+  <div class="drawer-text">
+    <div class="field-label">High-water marks, Sandy (2012), 2012 bed</div>
+    <p id="hwm-stats" class="drawer-stats"></p>
+    <p class="drawer-note">After Sandy the U.S. Geological Survey surveyed the marks the water left on buildings and
+    trees. Each dot is one mark: what was measured against the model's peak there (the middle of the flooded water
+    levels within 50 m of the mark). Open circles: marks at lakes the model cuts off from the sea.</p>
+    <div class="div-legend"><div id="hwm-bar" class="div-bar"></div>
+      <div class="div-ticks"><span>model 0.5 m lower</span><span>matches</span><span>0.5 m higher</span></div></div>
+  </div>
+  <button id="drawer-close" class="drawer-close" type="button" aria-label="Hide the high-water marks">&times;</button>
+</section>
 
 <button id="locate" class="locate" type="button" aria-label="Show my location" title="Show my location">
   <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8" fill="none"/></svg>
 </button>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-<script src="assets/config.js?v=877f0bec"></script>
-<script src="assets/app.js?v=877f0bec"></script>
+<script src="assets/config.js?v=7aef19a5"></script>
+<script src="assets/app.js?v=7aef19a5"></script>
 </body>
 </html>
