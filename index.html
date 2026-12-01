@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>New Jersey Flood Map</title>
+<meta name="description" content="Where Hurricane Sandy flooded New Jersey, on 2012 and today's ground, and what a higher sea would cover with no storm at all. Rutgers University.">
+<meta name="theme-color" content="#212946">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/SourceSans3-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" integrity="sha512-h9FcoyWjHcOcmEVkxOfTLnmZFWIH0iZhZT1H2TbOq55xssQGEJHEaIm+PgoUaZbRvQTNTluNOEfb1ZRy6D3BOw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+<link rel="stylesheet" href="assets/site.css?v=877f0bec">
+</head>
+<body class="map-page">
+<h1 class="sr-only">New Jersey Flood Map</h1>
+<noscript><p class="noscript">This map needs JavaScript. <a href="about.html">About the map</a></p></noscript>
+<div id="map" role="region" aria-label="Flood depth map"></div>
+
+<header class="brand">
+  <span class="brand-mark" aria-hidden="true"></span>
+  <span class="brand-text">New Jersey Flood Map</span>
+  <a class="brand-about" href="about.html">About</a>
+</header>
+
+<aside id="panel" class="panel" aria-label="Map controls">
+  <button id="grab" class="grab" type="button" aria-expanded="true" aria-controls="panel-body">
+    <span class="grab-bar" aria-hidden="true"></span><span class="sr-only">Show or hide the details</span>
+  </button>
+  <label class="field">
+    <span class="field-label">Show</span>
+    <select id="sel-map"></select>
+  </label>
+  <p id="note" class="note" role="status" aria-live="polite"></p>
+  <div id="panel-body" class="panel-body">
+    <p id="ground-line" class="ground-line"></p>
+    <p id="sentence" class="sentence"></p>
+    <ul id="numbers" class="numbers"></ul>
+    <p class="fineprint">Model results, not a forecast or an official flood map. <a href="about.html">How this was made</a></p>
+  </div>
+</aside>
+
+<div class="legend" role="img" aria-label="Legend: water depth above the ground, from 0.15 m (blue) to over 3 m (near white)">
+  <div class="legend-title">Water depth above the ground</div>
+  <div id="legend-bar" class="legend-bar"></div>
+  <div id="legend-m" class="legend-ticks"></div>
+  <div id="legend-ft" class="legend-ticks ft"></div>
+</div>
+
+<button id="locate" class="locate" type="button" aria-label="Show my location" title="Show my location">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8" fill="none"/></svg>
+</button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="assets/config.js?v=877f0bec"></script>
+<script src="assets/app.js?v=877f0bec"></script>
+</body>
+</html>

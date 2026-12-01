@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>About the Flood Map</title>
+<meta name="description" content="How the New Jersey flood map was made: a computer model of Hurricane Sandy and of higher seas, checked against what was measured. Rutgers University.">
+<meta name="theme-color" content="#212946">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css?v=877f0bec">
+</head>
+<body class="about-page">
+<main class="about">
+  <a class="back" href="index.html">&larr; Back to the map</a>
+  <h1>About this map</h1>
+  <p class="lede">A computer model of the New Jersey coast that recreates how Hurricane Sandy flooded it in October 2012,
+  and asks what the same storm would do on today's ground, or what a higher sea would cover with no storm at all.</p>
+
+  <h2>What the model is</h2>
+  <p>We built a flood model of the coast from Cape May to New York Harbor, the Raritan and Delaware Bays and their
+  tidal rivers, with the free SFINCS software from Deltares. It moves water across a detailed map of the ground
+  (cells 25 to 200 m across, with 3 m detail inside each cell), driven by everything that piled water onto the coast
+  during Sandy at once: the storm tide from the ocean, waves, wind, rain and river flow. Levees, dikes and flood walls
+  are in it.</p>
+  <p>"2012 ground" is the land as it was before Sandy. "Today's ground" uses newer surveys and the dunes and
+  walls built since, with Sandy's own sea level.</p>
+  <p>The sea-level maps have no storm, waves, wind or rain. They are still-water maps: the sea held level at the average
+  daily higher high tide (NOAA's mean higher high water, the 1983–2001 average) raised by 2 or 4 ft, reaching
+  everywhere it can flow to from the ocean. Today's sea already stands about 0.8 ft above that average, so "2 ft
+  higher" is about 1¼ ft above today's sea and "4 ft higher" about 3¼ ft. On about half of all days the highest tide
+  stays below the average, and on the others it goes above it.</p>
+  <p>The colours show how deep the water stood above the ground at its peak, only on land that is normally dry
+  (water deeper than 15 cm, or 6 inches). Bays, rivers, lakes and ground below the normal high-tide line are left out.
+  Much of the land just above that line is high marsh, so each map's numbers say how much of the flooded area is marsh
+  and wetland and how much is built-up (USGS National Land Cover Database 2012). Buildings are solid blocks in the model that water flows around, so they show as small gaps in the
+  colour. The power-site numbers are counts of the 186 New Jersey power plants and substations inside the model
+  area. A site counts when water at least 15 cm deep reaches any part of its ground, even one corner. We do not know
+  floor heights, walls or how each site is protected, so this counts the sites the water reaches, not the sites that
+  would fail.</p>
+
+  <h2>How well it matches Sandy</h2>
+  <div class="card">
+    <div class="big">
+      <div><b>0.32 m</b><span>typical difference (root-mean-square error) from
+      163 high-water marks the U.S. Geological Survey measured after Sandy</span></div>
+      <div><b>76 %</b><span>of the normally-dry New Jersey land FEMA mapped as flooded by
+      Sandy's surge is flooded in the model (run without rain, since FEMA's map is surge only)</span></div>
+    </div>
+  </div>
+  <p>These are model results for research and education, not a forecast and not an official flood map. For flood
+  insurance and building rules, use <a href="https://msc.fema.gov/portal/home" target="_blank" rel="noopener">FEMA's
+  flood maps</a>.</p>
+
+  <h2>Data</h2>
+  <ul class="sources">
+    <li>Storm tide and wind: U.S. Army Corps of Engineers North Atlantic Coast Comprehensive Study (Coastal Hazards System); ECMWF ERA5 (Copernicus)</li>
+    <li>Rain: NOAA Analysis of Record for Calibration (AORC). Rivers: USGS stream gauges. Waves: NOAA CORA</li>
+    <li>Ground and channels: NOAA continuously updated DEMs and nautical surveys, USGS 3DEP and CoNED lidar, New Jersey Office of GIS, USACE eHydro channel surveys, GMRT (Lamont-Doherty)</li>
+    <li>Buildings: NJDEP, FEMA / ORNL USA Structures, Microsoft building footprints (ODbL). Levees: USACE National Levee Database. Water bodies and land cover: USGS NHD and NLCD</li>
+    <li>Checks: USGS high-water marks and storm-tide sensors, NOAA tide gauges and VDatum tidal datums, FEMA's Sandy surge extent</li>
+    <li>Power plants and substations: outlines &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors (ODbL); counts only, no locations are shown</li>
+  </ul>
+
+  <h2>Contact</h2>
+  <p>Tyler P. Janoski, Rutgers University &middot; <a href="mailto:tyler.janoski@rutgers.edu">tyler.janoski@rutgers.edu</a></p>
+  <p>Model 2.0.1. Built with Nithila Darmeshwaran, James B. Shope, Robert Mieth and Terence Ahn (Rutgers University).</p>
+
+  <footer>
+    <p><b>Credits.</b> Map: <a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a> (Volodymyr Agafonkin and contributors, BSD-2).
+    Basemap: World Dark Gray Canvas, powered by <a href="https://www.esri.com" target="_blank" rel="noopener">Esri</a>;
+    Esri, HERE, Garmin, &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>
+    contributors, and the GIS user community (recoloured for this site).
+    Depth colours: <a href="https://matplotlib.org/cmocean/" target="_blank" rel="noopener">cmocean</a> &ldquo;ice&rdquo;
+    (Kristen Thyng et al., Oceanography 2016, MIT licence).
+    Type: <a href="https://github.com/adobe-fonts/source-sans" target="_blank" rel="noopener">Source Sans 3</a> (Paul D. Hunt, Adobe, SIL Open Font License).
+    Look: inspired by <a href="https://github.com/dhaitz/mplcyberpunk" target="_blank" rel="noopener">mplcyberpunk</a> (Dominik Haitz, MIT).
+    Flood model: <a href="https://www.deltares.nl/en/software-and-data/products/sfincs" target="_blank" rel="noopener">SFINCS</a> and HydroMT-SFINCS (Deltares).</p>
+    <p><b>Privacy.</b> &ldquo;Show my location&rdquo; works in your browser only; your location is not sent to us or
+    stored. The basemap tiles (Esri) and the map software (cdnjs) are fetched from their servers, which see your visit
+    as any website would.</p>
+  </footer>
+</main>
+</body>
+</html>
